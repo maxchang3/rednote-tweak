@@ -2,11 +2,10 @@
 
 ## [2.9.0](https://github.com/maxchang3/rednote-tweak/compare/v2.8.0...v2.9.0) (2026-12-26)
 
-
 ### Features
 
-* **safari:** add a SwiftUI host for macOS ([d734de4](https://github.com/maxchang3/rednote-tweak/commit/d734de461c22a8eb2b8390125d11890805678c74))
-* **safari:** 新增 macOS SwiftUI 宿主应用 ([d734de4](https://github.com/maxchang3/rednote-tweak/commit/d734de461c22a8eb2b8390125d11890805678c74))
+- **safari:** add a SwiftUI host for macOS ([d734de4](https://github.com/maxchang3/rednote-tweak/commit/d734de461c22a8eb2b8390125d11890805678c74))
+- **safari:** 新增 macOS SwiftUI 宿主应用 ([d734de4](https://github.com/maxchang3/rednote-tweak/commit/d734de461c22a8eb2b8390125d11890805678c74))
 
 ## [2.8.0](https://github.com/maxchang3/rednote-tweak/compare/v2.7.2...v2.8.0) (2026-12-26)
 
