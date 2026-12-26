@@ -24,8 +24,8 @@ const activeTabUrl = ref<string>()
 onMounted(async () => {
   const [activeTab] = await browser.tabs.query({ active: true, currentWindow: true })
 
-  activeTabUrl.value = activeTab.url
-  currentPage.value = !isAllowedURL(activeTab.url) ? 'search' : 'features'
+  activeTabUrl.value = activeTab?.url
+  currentPage.value = isAllowedURL(activeTabUrl.value) ? 'features' : 'search'
 })
 
 const togglePage = () => {
