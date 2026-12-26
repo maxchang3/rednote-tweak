@@ -1,0 +1,15 @@
+"Safari extension enabled" = "Safari 扩展已启用";
+"Safari extension disabled" = "Safari 扩展未启用";
+"Open Safari Settings" = "打开 Safari 扩展设置";
+"Safari couldn’t find the extension" = "Safari 未找到扩展";
+"Couldn’t check extension status" = "无法查询扩展状态";
+"Open Safari" = "打开 Safari";
+"Check Again" = "重新检测";
+"Couldn’t open Safari" = "无法打开 Safari";
+"Open Safari → Settings → Extensions manually." = "请手动打开 Safari → 设置 → 扩展。";
+"In Safari Settings → Advanced, show features for web developers." = "在 Safari 设置 → 高级中，勾选「显示网页开发者功能」。";
+"Under Developer, allow unsigned extensions for this session." = "在「开发者」中勾选「允许未签名的扩展」。";
+"Under Extensions, enable 小红 RedNote Tweak." = "在「扩展」中启用「小红 RedNote Tweak」。";
+"Repeat step 2 after quitting Safari." = "每次完全退出 Safari 后，需重新执行第 2 步。";
+"Move the app to Applications, reopen it, then check Safari Settings → Extensions." = "将应用移至「应用程序」文件夹并重新打开，然后查看 Safari 设置 → 扩展。";
+"Technical details" = "技术详情";

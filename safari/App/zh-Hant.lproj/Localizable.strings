@@ -1,0 +1,15 @@
+"Safari extension enabled" = "Safari 擴充功能已啟用";
+"Safari extension disabled" = "Safari 擴充功能未啟用";
+"Open Safari Settings" = "開啟 Safari 擴充功能設定";
+"Safari couldn’t find the extension" = "Safari 找不到擴充功能";
+"Couldn’t check extension status" = "無法查詢擴充功能狀態";
+"Open Safari" = "開啟 Safari";
+"Check Again" = "重新檢查";
+"Couldn’t open Safari" = "無法開啟 Safari";
+"Open Safari → Settings → Extensions manually." = "請手動開啟 Safari → 設定 → 擴充功能。";
+"In Safari Settings → Advanced, show features for web developers." = "在 Safari 設定 → 進階中，勾選「顯示網頁開發者功能」。";
+"Under Developer, allow unsigned extensions for this session." = "在「開發者」中勾選「允許未簽署的擴充功能」。";
+"Under Extensions, enable 小红 RedNote Tweak." = "在「擴充功能」中啟用「小红 RedNote Tweak」。";
+"Repeat step 2 after quitting Safari." = "每次完全結束 Safari 後，請重新執行第 2 步。";
+"Move the app to Applications, reopen it, then check Safari Settings → Extensions." = "將 App 移至「應用程式」檔案夾並重新開啟，然後查看 Safari 設定 → 擴充功能。";
+"Technical details" = "技術詳細資訊";
