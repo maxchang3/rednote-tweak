@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.8.0](https://github.com/maxchang3/rednote-tweak/compare/v2.7.2...v2.8.0) (2026-12-26)
+
+
+### Features
+
+* **explore:** add toggles to hide Diandian shortcuts and the Ask Diandian button ([aaf8345](https://github.com/maxchang3/rednote-tweak/commit/aaf8345af1f60aa83b250c66a146159ec5244710))
+* **explore:** 新增隐藏点点快捷入口和「问点点」按钮的选项 ([aaf8345](https://github.com/maxchang3/rednote-tweak/commit/aaf8345af1f60aa83b250c66a146159ec5244710))
+
+
+### Bug Fixes
+
+* **popup:** handle missing active tabs ([923e944](https://github.com/maxchang3/rednote-tweak/commit/923e9449178692fac3ebc6a8263ddee50c97d87b))
+* **popup:** 处理没有活动标签页的情况 ([923e944](https://github.com/maxchang3/rednote-tweak/commit/923e9449178692fac3ebc6a8263ddee50c97d87b))
+* **search:** hide AI chat section in search results ([f01c083](https://github.com/maxchang3/rednote-tweak/commit/f01c0833be4e6f1c7295418129e2242b2206b0d6))
+* **search:** 隐藏搜索结果 AI 聊天的分割线 ([f01c083](https://github.com/maxchang3/rednote-tweak/commit/f01c0833be4e6f1c7295418129e2242b2206b0d6))
+
 ## [2.7.2](https://github.com/maxchang3/rednote-tweak/compare/v2.7.1...v2.7.2) (2026-08-12)
 
 ### Bug Fixes
