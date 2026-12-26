@@ -1,0 +1,56 @@
+name: RedNoteTweak
+options:
+  deploymentTarget:
+    macOS: '13.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MARKETING_VERSION: '${APP_VERSION}'
+    CURRENT_PROJECT_VERSION: '${BUILD_NUMBER}'
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_IDENTITY: '-'
+    CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+    CODE_SIGN_STYLE: Manual
+    APP_IDENTIFIER: me.maxchang.rednote-tweak.extension
+targets:
+  RedNoteTweak:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - path: ../.output/AppIcon.icns
+        buildPhase: resources
+    entitlements:
+      path: ../.output/App.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+    settings:
+      base:
+        PRODUCT_NAME: 小红 RedNote Tweak
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER)
+        INFOPLIST_FILE: App/Info.plist
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+    dependencies:
+      - target: SafariExtension
+        embed: true
+  SafariExtension:
+    type: app-extension
+    platform: macOS
+    sources: [Extension]
+    entitlements:
+      path: ../.output/Extension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER).Extension
+        INFOPLIST_FILE: Extension/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: 小红 RedNote Tweak
+        SKIP_INSTALL: YES
+    postBuildScripts:
+      - name: Copy WXT resources
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          ditto "$SRCROOT/../.output/safari-mv2" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"

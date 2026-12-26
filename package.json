@@ -9,8 +9,10 @@
     "dev:firefox": "wxt -b firefox",
     "build": "wxt build",
     "build:firefox": "wxt build -b firefox",
+    "build:safari": "bash scripts/build-safari.sh",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
+    "zip:safari": "bash scripts/build-safari.sh --zip",
     "compile": "vue-tsc --noEmit",
     "postinstall": "wxt prepare",
     "prepare": "vp config"
@@ -42,8 +44,7 @@
     "vite-plus": "catalog:",
     "vue-tsc": "^3.4.4",
     "web-ext": "^10.10.0",
-    "wxt": "^0.21.5",
-    "wxt-module-safari-xcode": "^0.2.2"
+    "wxt": "^0.21.5"
   },
   "packageManager": "pnpm@11.4.0"
 }
