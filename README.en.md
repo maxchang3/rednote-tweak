@@ -40,12 +40,27 @@ Due to differences in review processes across browser extension stores, version 
 | [Chrome][chrome-store-link] | [![Chrome Version][chrome-version-shield]][chrome-store-link] |
 | [Firefox][firefox-store-link] | [![Firefox Version][firefox-version-shield]][firefox-store-link] |
 | [Edge][edge-store-link] | [![Edge Version][edge-version-shield]][edge-store-link] |
+| [Safari (macOS)][github-release-link] | [![Safari Version][extension-release-shield]][github-release-link] |
 
-Due to the separate packaging process required for Safari (Mac), there may be some delay in providing Safari versions for each release. Please check [GitHub Releases][github-release-link] for the latest Safari version.
+<details>
+<summary><strong>Safari Installation (macOS 13+)</strong></summary>
 
-> Safari Installation Notes:
->
-> If you encounter issues launching the "app", first select "Open Anyway" in your system settings or perform manual signing. Then, with Safari's developer mode enabled, go to the "Develop" menu in settings, check "Allow unsigned extensions", and finally enable the extension in the "Extensions" panel.
+The Safari build is ad-hoc signed and not notarized by Apple. **Repeat step 3 each time you reopen Safari.**
+
+1. **Install the app**: Download `-safari.zip` from GitHub Releases, unzip it, drag `小红 RedNote Tweak.app` to Applications, and open it once (keep it there).
+2. **Show developer options**: Safari → Settings (`⌘ ,`) → Advanced, and enable “Show features for web developers” (“Show Develop menu in menu bar” on Safari 16).
+3. **Allow unsigned extensions**: Authenticate if prompted.
+   - **Safari 17+**: Safari → Settings → Developer → Allow unsigned extensions.
+   - **Safari 16**: Menu bar → Develop → Allow Unsigned Extensions.
+4. **Enable the extension**: Safari → Settings → Extensions, and enable “小红 RedNote Tweak”. Open Xiaohongshu, allow access to the site, and reload.
+
+**Troubleshooting**
+
+- **Unverified developer warning**: If you trust the build from this repository, go to System Settings → Privacy & Security and click “Open Anyway”. Stop if macOS reports damage or malware. See [Apple Support](https://support.apple.com/en-us/102445).
+- **Extension not listed**: Confirm the app was opened from Applications and step 3 is still enabled, then return to the app and click “Check Again”.
+- **No effect after enabling**: Check site permissions for the current website, and ensure it is enabled in your active Safari profile.
+
+</details>
 
 ## License
 

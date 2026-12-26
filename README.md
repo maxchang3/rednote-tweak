@@ -40,12 +40,27 @@
 | [Chrome][chrome-store-link] | [![Chrome Version][chrome-version-shield]][chrome-store-link] 或 [国内镜像][crxsoso-link] |
 | [Firefox][firefox-store-link] | [![Firefox Version][firefox-version-shield]][firefox-store-link] |
 | [Edge][edge-store-link] | [![Edge Version][edge-version-shield]][edge-store-link] |
+| [Safari (macOS)][github-release-link] | [![Safari Version][extension-release-shield]][github-release-link] |
 
-Safari (Mac) 需要单独打包操作，我尽可能每个版本都提供 Safari 版本，但可能会有一定延迟。请前往 [GitHub Releases][github-release-link] 查看。
+<details>
+<summary><strong>Safari 版安装须知（macOS 13 及以上）</strong></summary>
 
-> Safari 版安装须知：
->
-> 若无法启动「应用」，请先在系统设置中选择「仍然打开」或进行手动签名。随后，在 Safari 已开启开发者模式的前提下，进入设置中的「开发」菜单，勾选「允许未签名的扩展」，最后在「扩展」面板中勾选启用即可。
+Safari 版采用临时签名，未经 Apple 公证；**每次重开 Safari 后需重做第 3 步**。
+
+1. **安装应用**：从 GitHub Releases 下载 `-safari.zip`，解压后将 `小红 RedNote Tweak.app` 拖入「应用程序」并打开一次（请保留该应用）。
+2. **开启开发者选项**：Safari → 设置（`⌘ ,`）→ 高级，勾选「显示网页开发者功能」（Safari 16 为「在菜单栏中显示“开发”菜单」）。
+3. **允许未签名的扩展**：按提示完成验证。
+   - **Safari 17 及以上**：Safari → 设置 → 开发者 → 允许未签名的扩展。
+   - **Safari 16**：菜单栏「开发」→「允许未签名的扩展」。
+4. **启用扩展**：Safari → 设置 → 扩展，勾选「小红 RedNote Tweak」。打开小红书，允许访问当前网站后刷新即可。
+
+**常见问题**
+
+- **提示无法验证开发者**：确认来自本仓库后，前往「系统设置」→「隐私与安全性」点按「仍要打开」；若提示损坏或含恶意软件，请停止安装。详见 [Apple 支持说明](https://support.apple.com/zh-cn/102445)。
+- **扩展列表中找不到**：确认已从「应用程序」打开过应用且第 3 步已勾选，切回应用点按「重新检测」。
+- **启用后无变化**：检查当前网站的访问权限；若使用多个 Safari 个人资料，需在当前个人资料中单独启用。
+
+</details>
 
 ## License
 
