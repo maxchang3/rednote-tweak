@@ -4,19 +4,7 @@ allowBuilds:
   spawn-sync: true
   vue-demi: true
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@latest
-  vite-plus: latest
-  vitest: npm:@voidzero-dev/vite-plus-test@latest
-minimumReleaseAgeExclude:
-  - '@lucide/vue@1.17.0'
-  - '@wxt-dev/auto-icons@1.1.2'
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
 overrides:
-  vite: 'catalog:'
-  vitest: 'catalog:'
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: '*'
-    vitest: '*'
+  vite@*: 'catalog:'
