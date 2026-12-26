@@ -25,6 +25,12 @@
     "hideSearchSuggestions": {
       "title": "You may like"
     },
+    "hideDiandianShortcuts": {
+      "title": "AI shortcuts"
+    },
+    "hideAskDiandianButton": {
+      "title": "Ask Diandian"
+    },
     "hideAISearchResult": {
       "title": "AI search card",
       "description": "Hide the AI card on the right side of search results."

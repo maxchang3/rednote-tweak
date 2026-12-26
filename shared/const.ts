@@ -15,6 +15,8 @@ export const FEATURE_GROUPS = [
     features: [
       { id: 'hideFeed', default: true },
       { id: 'hideSearchSuggestions', default: true },
+      { id: 'hideDiandianShortcuts', default: false, onlyAt: 'main' },
+      { id: 'hideAskDiandianButton', default: false, onlyAt: 'main' },
     ],
   },
   {

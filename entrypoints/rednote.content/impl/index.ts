@@ -1,5 +1,6 @@
 export * from './hideFeed'
 export * from './feedToggle'
+export * from './exploreSearchFeatures'
 export * from './hideAISearchResult'
 export * from './hideSearchSuggestions'
 export * from './slashFocus'

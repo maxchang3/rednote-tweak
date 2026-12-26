@@ -1,6 +1,7 @@
 import type { ContentScriptContext } from 'wxt/utils/content-script-context'
 import { initRouter, onRouteChange } from './router'
 import {
+  exploreSearchFeatures,
   feedToggle,
   hideAISearchResult,
   hideFeed,
@@ -25,6 +26,7 @@ export interface FeatureRegistration<T extends FeatureKey> {
 const featureRegistrations = [
   hideFeed,
   feedToggle,
+  ...exploreSearchFeatures,
   hideSearchSuggestions,
   hideAISearchResult,
   slashFocus,

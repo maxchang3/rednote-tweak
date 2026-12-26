@@ -116,6 +116,12 @@
   display: none !important;
 }
 
+/* 发现页主搜索栏的点点 AI 入口 */
+.RS_hide-diandian-shortcuts .search-area .xhs-skill-capsule-row,
+.RS_hide-ask-diandian-button .search-area .wendian-btn {
+  display: none !important;
+}
+
 /* 隐藏搜索结果中的 AI 卡片 */
 .RS_hide-ai-search-result .xhs-ai-message-card,
 .RS_hide-ai-search-result .search_result_ai,

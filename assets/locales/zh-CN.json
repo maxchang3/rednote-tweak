@@ -25,6 +25,12 @@
     "hideSearchSuggestions": {
       "title": "隐藏猜你想搜"
     },
+    "hideDiandianShortcuts": {
+      "title": "隐藏点点入口"
+    },
+    "hideAskDiandianButton": {
+      "title": "隐藏「问点点」"
+    },
     "hideAISearchResult": {
       "title": "隐藏 AI 卡片"
     },
