@@ -1,83 +1,29 @@
-# Project Overview
+# RedNote Tweak
 
-[**小红 — RedNote Tweak**](https://github.com/maxchang3/rednote-tweak)is a cross-browser extension (Chrome, Firefox, Edge) that enhances the [Xiaohongshu (小红书)](https://www.xiaohongshu.com) web experience with search improvements and UI cleanup. Features include keyboard shortcuts for search, right-click context menu search, tab placement control, and toggles for hiding feed content, sidebar elements, and notifications — all configurable from the popup. Built with **WXT** on top of Vite.
+WXT browser extension for Xiaohongshu. The Vue popup writes settings to WXT storage. Content scripts and the background worker watch those settings.
 
-## Tech Stack
+## Commands
 
-- **Framework:** [WXT](https://wxt.dev) — browser extension framework with Vite under the hood
-- **UI (Popup):** Vue 3 Composition API + `<script setup>` + TypeScript
-- **Components:** [shadcn-vue](https://www.shadcn-vue.com/) (New York style) + [reka-ui](https://reka-ui.com/) + [Lucide](https://lucide.dev/) icons
-- **Styling:** [UnoCSS](https://unocss.dev/) (Preset Wind 3) + [unocss-preset-shadcn](https://github.com/unocss-community/unocss-preset-shadcn)
-- **State:** [wxt/storage](https://wxt.dev/guide/essentials/storage.html) wrapped in Vue composables (`useStoredValue`, `useFeature`, `useFeatureMap`)
-- **i18n:** [vue-i18n](https://vue-i18n.intlify.dev/) with JSON locale files in `assets/locales/` and extension manifest messages in `public/_locales/`
-- **Tooling:** [Vite+](https://vite.plus/) (`vp`) — see section below
-- **Package Manager:** pnpm (via Vite+ `vp add` / `vp install`)
+- Start WXT with `vp run dev` (Chromium) or `vp run dev:firefox` (Firefox).
+- Build the extension with `vp run build` (Chromium) or `vp run build:firefox` (Firefox).
+- Run `vp run compile` for Vue type checking with vue-tsc.
 
-## Data Flow
+## Popup
 
-```
-Popup (Vue) ──write──> wxt/storage <──watch── Content Script
-                           │
-                     Feature toggle changes
-                     trigger onFeatureChange
-                     callbacks that apply/remove
-                     DOM mutations
+- Use Vue 3 with `<script setup lang="ts">` and UnoCSS. Reuse existing components. Add shared UI primitives via shadcn-vue in `components/ui/`.
+- In Vue files, rely on auto-imports for Vue and WXT APIs, composables, utilities, and shared exports. Components under `components/` are auto-registered. If types are missing, run `vp run postinstall` to regenerate WXT types or restart the dev server and investigate any remaining errors. Do not manually import auto-imported symbols.
+- Use `useFeature` or `useFeatureMap` for flags and `useStoredValue` for other persisted settings.
 
-Background (Vue) ──watch──> wxt/storage (contextMenuSearch, useIntlSearch)
-```
+## Adding a feature
 
-## Conventions
+1. Add the ID, default, and any visibility rules to `FEATURE_GROUPS` in `shared/const.ts`. The popup's `FeaturesPage.vue` renders standard toggles from these groups.
+2. Add UI strings to every file in `assets/locales/*.json`. Extension manifest messages live in `public/_locales/`.
+3. For page behavior, implement the feature in `entrypoints/rednote.content/impl/`, export it from `impl/index.ts`, and register it in `featureRegistrations` in `entrypoints/rednote.content/features.ts`. Use `onFeatureChange` to apply and undo changes and `onDispose` for cleanup.
+4. For browser-level behavior such as context menus, watch the setting in `entrypoints/background.ts`.
 
-- **Auto-imports:**
-  This project uses `unimport` (via WXT) to handle auto-imports.
+## Commits
 
-  By default, WXT sets up auto-imports for its **own APIs** as well as selected project directories, including:
-
-  ```text
-  <srcDir>/components/*
-  <srcDir>/composables/*
-  <srcDir>/utils/*
-  ```
-
-  Vue APIs (`ref`, `computed`, `watch`, etc.) are automatically handled via `@wxt-dev/module-vue`.
-
-  In addition, shared modules in `shared/` are auto-imported via `imports.dirs`, and components in `components/` are auto-registered via `unplugin-vue-components`.
-
-  As a result, all named and default exports from these locations are available globally across the project without explicit imports in `.vue` files.
-
-  **Do not import them manually.** If you encounter type errors, run `vp run postinstall` (`wxt prepare`) to regenerate types, or restart the dev server. Only investigate further if the issue persists.
-
-- **Use Standard Components:**
-  Prioritize provided components for consistency. As needed, add new ones to `components/ui/` via shadcn-vue. You can retrieve shadcn-vue skills from `.agents/skills/shadcn-vue` or utilize its MCP server.
-
-- **Adding a feature:**
-  1. Define the feature key and metadata in `shared/const.ts` under a `FEATURE_GROUPS` entry
-  2. Create an implementation file in `entrypoints/rednote.content/impl/`
-  3. Export it from `impl/index.ts`
-  4. Add it to the `featureRegistrations` array in `entrypoints/rednote.content/features.ts`
-  5. Add i18n keys to `assets/locales/*.json`
-  6. If the feature needs a popup toggle, add the corresponding UI
-
-- **Utility helpers:**
-  - `utils/index.ts` exports `cn()` — a `clsx` + `tailwind-merge` helper for merging CSS classes.
-  - State composables are in `composables/`: `useStoredValue` (generic wxt/storage wrapper with async init) and `useFeature`/`useFeatureMap` (typed feature-flag composables).
-
-- **Commit messages:**
-  Use two Conventional Commit sections separated by blank lines: an English subject and description first, followed by a Chinese subject with the same type/scope and its Chinese description. This lets release-please extract both language subjects into the changelog.
-
-## Build & Development
-
-```sh
-vp install          # Install dependencies
-vp run dev          # Start WXT dev server (Chromium)
-vp run dev:firefox  # Start WXT dev server (Firefox)
-vp run build        # Production build
-vp run compile      # Type-check with vue-tsc
-```
-
-Use `vp check` to run format, lint, and type checks together.
-
-`vpr` is an alias for `vp run` and can be used to run any script defined in `package.json`.
+Write two Conventional Commit sections separated by a blank line. Give the English subject and body first, then the Chinese subject and body with the same type and scope. Release Please extracts both subjects for the changelog.
 
 <!--VITE PLUS START-->
 
