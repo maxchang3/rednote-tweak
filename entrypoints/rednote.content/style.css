@@ -119,7 +119,8 @@
 /* 隐藏搜索结果中的 AI 卡片 */
 .RS_hide-ai-search-result .xhs-ai-message-card,
 .RS_hide-ai-search-result .search_result_ai,
-.RS_hide-ai-search-result .ai-chat-section {
+.RS_hide-ai-search-result .ai-chat-section,
+.RS_hide-ai-search-result .ai-chat-section-divider {
   display: none !important;
 }
 
